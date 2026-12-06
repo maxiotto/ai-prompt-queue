@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prompt Queue</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>AI Prompt Queue</h1>
+        <p id="platformStatus" class="badge badge-neutral">Plattform wird geprüft…</p>
+      </div>
+      <button id="refreshPlatformBtn" class="btn-icon" title="Aktiven Tab neu erkennen">↻</button>
+    </header>
+
+    <section class="card">
+      <div class="row-between">
+        <label class="label" for="delimiterSelect">Trennzeichen</label>
+        <label class="file-upload-btn">
+          📄 .txt / .md laden
+          <input type="file" id="fileInput" accept=".txt,.md,.markdown" hidden />
+        </label>
+      </div>
+      <select id="delimiterSelect" class="input">
+        <option value="---">Trennlinie (---)</option>
+        <option value="\n\n">Leerzeile (Absätze)</option>
+        <option value="\n">Einzelne Zeile</option>
+      </select>
+
+      <label class="label" for="rawPromptsInput" style="margin-top: 10px;">Prompts einfügen</label>
+      <textarea
+        id="rawPromptsInput"
+        class="textarea"
+        rows="6"
+        placeholder="Prompt 1&#10;---&#10;Prompt 2&#10;---&#10;Prompt 3"
+      ></textarea>
+
+      <button id="parseBtn" class="btn btn-secondary full-width">In Warteschlange übernehmen</button>
+    </section>
+
+    <section class="card">
+      <div class="grid-3">
+        <div>
+          <label class="label" for="minDelayInput">Pause Min (s)</label>
+          <input type="number" id="minDelayInput" class="input" min="0" max="300" value="3" />
+        </div>
+        <div>
+          <label class="label" for="maxDelayInput">Pause Max (s)</label>
+          <input type="number" id="maxDelayInput" class="input" min="0" max="300" value="7" />
+        </div>
+        <div>
+          <label class="label" for="timeoutInput">Timeout (s)</label>
+          <input type="number" id="timeoutInput" class="input" min="15" max="1800" value="180" />
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">▶ Start</button>
+        <button id="pauseBtn" class="btn btn-warning" disabled>⏸ Pause</button>
+        <button id="stopBtn" class="btn btn-danger" disabled>⏹ Stopp</button>
+        <button id="resetBtn" class="btn btn-ghost" title="Fortschritt zurücksetzen">↺</button>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="row-between small-text">
+          <span id="statusText">Bereit</span>
+          <span id="counterText">0 / 0</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card queue-section">
+      <div class="row-between">
+        <span class="label">Warteschlange (Klick = Startpunkt wählen)</span>
+        <button id="clearQueueBtn" class="link-btn">Leeren</button>
+      </div>
+      <ul id="queueList" class="queue-list"></ul>
+    </section>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
